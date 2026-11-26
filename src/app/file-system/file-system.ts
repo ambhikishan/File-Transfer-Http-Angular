@@ -82,35 +82,34 @@ ngOnInit(): void {
 }
 
  fetchFiles(event:any)
-{
-  this.dataService.fetchFiles(event).subscribe(data =>{
-    
-    console.log(data.headers.get("content-type"))
-    if(data.headers.get("content-type")=="application/json")
-    {
-    this.foldersAndFiles.length = 0;
-     for(let d of data.body)
+{     let params = new URLSearchParams({
+  'path':event
+});
+  fetch(`http://${window.location.hostname}:8080?${params}`).then(async (res:any) => {
+    let contentType = res.headers.get('Content-Type') || '';
+    if (contentType.includes('application/json')) { 
+      const data = await res.json();
+      console.log('JSON response:', data);
+      this.foldersAndFiles.length = 0;
+     for(let d of data)
     {
       this.foldersAndFiles.push(d.replace(/\\/g, "/"));
     }
     this.currentPath = event.replace(/\\/g, "/");
     this.cdr.detectChanges();
+      // handle your JSON data here
+    } else {
+      const blob = await res.blob();
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      window.URL.revokeObjectURL(url);
   }
-  else
-  { 
-    const a = document.createElement("a");
-  a.href = `http://${window.location.hostname}:8080?path=`+event;
-  a.click();
-  
-  }
-},
-error=>{
- const a = document.createElement("a");
-  a.href = `http://${window.location.hostname}:8080?path=`+event;
-  a.click();
-  
 })
+
+
 }
-
-
 }
