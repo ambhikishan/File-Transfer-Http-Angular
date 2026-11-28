@@ -14,7 +14,7 @@ export class FilesDownload {
 
   // Return an Observable of type Post[]
   getFiles(): Observable<any> {
-    return this.http.get(`http://${window.location.hostname}:8080`);
+    return this.http.get(`http://${window.location.hostname}:8080`,{withCredentials:true});
   }
 
   fetchFiles (path :string): Observable<any>
@@ -22,7 +22,12 @@ export class FilesDownload {
     const queryParams = new HttpParams()
   .set('path', path);
   
-    return this.http.get(`http://${window.location.hostname}:8080`,{params:queryParams, observe: 'response' });
+    return this.http.get(`http://${window.location.hostname}:8080`,{params:queryParams, observe: 'response' ,withCredentials:true});
+  }
+
+  authenticate(user:string |null,password:string|null): Observable<any>
+  {
+    return this.http.post(`http://${window.location.hostname}:8080`,{user:user,password:password},{ withCredentials: true })
   }
 }
 

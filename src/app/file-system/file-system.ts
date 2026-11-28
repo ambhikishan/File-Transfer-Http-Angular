@@ -4,7 +4,6 @@ import { CommonModule, NgClass, NgFor } from '@angular/common';
 import { every } from 'rxjs';
 import { HttpEventType, HttpResponse } from '@angular/common/http';
 import { UploadService } from '../upload';
-
 @Component({
   selector: 'file-system',
   imports: [CommonModule],
@@ -17,7 +16,28 @@ isUploading = false;
 uploadProgress = 0;
 
 currentPath = ''
-  
+
+login()
+{
+  let user = window.prompt('user:');
+  let password = window.prompt("password:");
+  this.dataService.authenticate(user,password).subscribe(data=>{
+    console.log(data);
+this.dataService.getFiles().subscribe(data =>{
+    
+    for(let d of data)
+    {
+      this.foldersAndFiles.push(d.replace(/\\/g, "/"));
+    }
+    this.currentPath = 'C:/'
+    this.cdr.detectChanges();
+  })
+  });
+}
+
+
+
+
 
 onFileSelected(event: Event) {
 console.log(event)
@@ -70,22 +90,15 @@ constructor(private cdr : ChangeDetectorRef, private uploadService : UploadServi
 }
 
 ngOnInit(): void {
-  this.dataService.getFiles().subscribe(data =>{
-    
-    for(let d of data)
-    {
-      this.foldersAndFiles.push(d.replace(/\\/g, "/"));
-    }
-    this.currentPath = 'C:/'
-    this.cdr.detectChanges();
-  })
+  this.login();
+  
 }
 
  fetchFiles(event:any)
 {     let params = new URLSearchParams({
   'path':event
 });
-  fetch(`http://${window.location.hostname}:8080?${params}`).then(async (res:any) => {
+  fetch(`http://${window.location.hostname}:8080?${params}`,{method:'GET',credentials:'include'}).then(async (res:any) => {
     let contentType = res.headers.get('Content-Type') || '';
     if (contentType.includes('application/json')) { 
       const data = await res.json();
