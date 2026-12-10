@@ -141,7 +141,7 @@ ngOnInit(): void {
 {     let params = new URLSearchParams({
   'path':event
 });
-  fetch(`http://${window.location.hostname}:8080?${params}`,{method:'GET',credentials:'include'}).then(async (res:any) => {
+  fetch(`https://${window.location.hostname}:8080?${params}`,{method:'GET',credentials:'include'}).then(async (res:any) => {
     let contentType = res.headers.get('Content-Type') || '';
     if (contentType.includes('application/json')) { 
       const data = await res.json();
@@ -158,12 +158,12 @@ ngOnInit(): void {
     
     else if(contentType.includes('video/'))
     {
-      this.activeVideoUrl = `http://${window.location.hostname}:8080?${params}`
+      this.activeVideoUrl = `https://${window.location.hostname}:8080?${params}`
     }
 
     else {
       
-      window.location.href = `http://${window.location.hostname}:8080?${params}`;
+      window.location.href = `https://${window.location.hostname}:8080?${params}`;
 
       
   }
