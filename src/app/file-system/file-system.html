@@ -1,6 +1,21 @@
 <!-- <h3 class="folder-item" *ngFor="let f of foldersAndFiles" (click)="fetchFiles(f)" >{{f}}</h3> -->
  <div class="explorer-container">
-  
+  <!-- FLOATING VIDEO WINDOW -->
+<div
+  id="video-player"
+  class="floating-window"
+  *ngIf="activeVideoUrl"
+  [style.transform]="'translate(' + posX + 'px, ' + posY + 'px)'"
+>
+  <div class="window-header" (mousedown)="startDrag($event)">
+    <span class="window-title">🎬 {{ activeVideoName }}</span>
+    <button class="close-btn" (click)="closeVideo()" title="Close">✕</button>
+  </div>
+
+  <div class="window-body">
+    <video [src]="activeVideoUrl" controls autoplay></video>
+  </div>
+</div>
   <!-- HEADER SECTION -->
   <header class="explorer-header">
     <div class="header-title">

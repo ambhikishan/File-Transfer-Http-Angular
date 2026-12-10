@@ -1,4 +1,4 @@
-import { Component , inject, OnInit,ChangeDetectorRef} from '@angular/core';
+import { Component , inject, OnInit,ChangeDetectorRef, HostListener} from '@angular/core';
 import {  FilesDownload } from '../files';
 import { CommonModule, NgClass, NgFor } from '@angular/common';
 import { every } from 'rxjs';
@@ -16,6 +16,49 @@ isUploading = false;
 uploadProgress = 0;
 
 currentPath = ''
+
+
+//video player variables
+activeVideoUrl: string | null = null;
+activeVideoName: string = '';
+// Dragging state
+  isDragging = false;
+  posX = 0;
+  posY = 0;
+  private startX = 0;
+  private startY = 0;
+
+  // Call this inside fetchFiles(f) when a video file is clicked
+  openVideo(fileName: string, url: string) {
+    this.activeVideoName = fileName;
+    this.activeVideoUrl = url;
+  }
+
+  closeVideo() {
+    this.activeVideoUrl = null;
+    this.activeVideoName = '';
+    this.posX = 0;
+    this.posY = 0;
+  }
+
+  startDrag(event: MouseEvent) {
+    this.isDragging = true;
+    this.startX = event.clientX - this.posX;
+    this.startY = event.clientY - this.posY;
+  }
+
+  @HostListener('document:mousemove', ['$event'])
+  onMouseMove(event: MouseEvent) {
+    if (!this.isDragging) return;
+    this.posX = event.clientX - this.startX;
+    this.posY = event.clientY - this.startY;
+  }
+
+  @HostListener('document:mouseup')
+  onMouseUp() {
+    this.isDragging = false;
+  }
+
 
 login()
 {
@@ -111,7 +154,14 @@ ngOnInit(): void {
     this.currentPath = event.replace(/\\/g, "/");
     this.cdr.detectChanges();
       // handle your JSON data here
-    } else {
+    } 
+    
+    else if(contentType.includes('video/'))
+    {
+      this.activeVideoUrl = `http://${window.location.hostname}:8080?${params}`
+    }
+
+    else {
       
       window.location.href = `http://${window.location.hostname}:8080?${params}`;
 
