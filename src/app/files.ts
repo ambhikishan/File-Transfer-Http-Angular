@@ -29,6 +29,12 @@ export class FilesDownload {
   {
     return this.http.post(`https://${window.location.hostname}:8080`,{user:user,password:password},{ withCredentials: true })
   }
+
+  makeDir(path:string,dirName:string) :Observable<any>
+  { const queryParams = new HttpParams()
+  .set('path', path).set('dirname',dirName);
+    return this.http.get(`https://${window.location.hostname}:8080/mkdir`,{params:queryParams,withCredentials:true})
+  }
 }
 
 

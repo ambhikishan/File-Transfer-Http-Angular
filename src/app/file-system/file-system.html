@@ -1,5 +1,22 @@
 <!-- <h3 class="folder-item" *ngFor="let f of foldersAndFiles" (click)="fetchFiles(f)" >{{f}}</h3> -->
  <div class="explorer-container">
+  <!-- NEW FOLDER MODAL -->
+  <div class="modal-backdrop" *ngIf="isNewFolderOpen">
+    <div class="modal-box">
+      <h3>Create New Folder</h3>
+      <input
+        #folderInput
+        type="text"
+        placeholder="Enter folder name..."
+        (keyup.enter)="confirmNewFolder(folderInput.value)"
+        (keyup.escape)="cancelNewFolder()"
+      />
+      <div class="modal-actions">
+        <button class="cancel-btn" (click)="cancelNewFolder()">Cancel</button>
+        <button class="ok-btn" (click)="confirmNewFolder(folderInput.value)">OK</button>
+      </div>
+    </div>
+  </div>
   <!-- FLOATING VIDEO WINDOW -->
 <div
   id="video-player"
@@ -16,6 +33,7 @@
     <video [src]="activeVideoUrl" controls autoplay></video>
   </div>
 </div>
+
   <!-- HEADER SECTION -->
   <header class="explorer-header">
     <div class="header-title">
@@ -30,6 +48,7 @@
         (change)="onFileSelected($event)" 
         style="display: none;" 
       />
+      <button class="newDir-btn" (click)="openNewFolderModal()">New Folder</button>
       
       <!-- Stylish Upload Button -->
       <button class="upload-btn" (click)="fileInput.click()" [disabled]="isUploading">

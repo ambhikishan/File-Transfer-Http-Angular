@@ -30,7 +30,8 @@ export class UploadService {
     const req = new HttpRequest('POST', `${this.baseUrl}/uploads`, file, {
       headers: headers,
       reportProgress: true, // Enables the progress bar
-      responseType: 'text'  // Expect a text response from Spring Boot, not JSON
+      responseType: 'text' , // Expect a text response from Spring Boot, not JSON
+      withCredentials: true
     });
 
     return this.http.request(req);

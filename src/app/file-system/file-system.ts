@@ -1,4 +1,4 @@
-import { Component , inject, OnInit,ChangeDetectorRef, HostListener} from '@angular/core';
+import { Component , inject, OnInit,ChangeDetectorRef, HostListener, ViewChild, ElementRef} from '@angular/core';
 import {  FilesDownload } from '../files';
 import { CommonModule, NgClass, NgFor } from '@angular/common';
 import { every } from 'rxjs';
@@ -17,6 +17,42 @@ uploadProgress = 0;
 
 currentPath = ''
 
+@ViewChild('folderInput') folderInput!: ElementRef<HTMLInputElement>;
+
+  isNewFolderOpen = false;
+  // ... your existing properties
+
+  openNewFolderModal(): void {
+    this.isNewFolderOpen = true;
+    setTimeout(() => {
+      this.folderInput?.nativeElement.focus();
+    }, 0);
+  }
+
+  cancelNewFolder(): void {
+    this.isNewFolderOpen = false;
+  }
+
+  confirmNewFolder(rawName: string): void {
+    const folderName = rawName.trim();
+    if (!folderName) {
+      return; // Prevent submitting blank names
+    }
+
+    console.log('New folder name:', folderName);
+    // Pass folderName to your backend service or update foldersAndFiles here
+    this.mkDir(this.currentPath,folderName);
+
+    this.isNewFolderOpen = false;
+  }
+mkDir(path:string,dirName:string) {
+this.dataService.makeDir(path,dirName).subscribe(res=>{
+  console.log("req for dir")
+  console.log(res)
+  this.fetchFiles(this.currentPath);
+  this.cdr.detectChanges();
+})
+}
 
 //video player variables
 activeVideoUrl: string | null = null;
@@ -145,7 +181,7 @@ ngOnInit(): void {
     let contentType = res.headers.get('Content-Type') || '';
     if (contentType.includes('application/json')) { 
       const data = await res.json();
-      console.log('JSON response:', data);
+      // console.log('JSON response:', data);
       this.foldersAndFiles.length = 0;
      for(let d of data)
     {

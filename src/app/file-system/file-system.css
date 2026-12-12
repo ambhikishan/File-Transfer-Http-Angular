@@ -56,6 +56,18 @@
 }
 
 /* Upload Button Styles */
+.newDir-btn {
+  background-color: #0066cc;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-right: 12px;
+  
+}
 .upload-btn {
   background-color: #0066cc;
   color: white;
@@ -65,6 +77,7 @@
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s;
+  
 }
 
 .upload-btn:hover:not([disabled]) {
@@ -160,4 +173,71 @@
   display: block;
   max-height: 60vh;
   background: #000;
+}
+
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: #1e1e2e;
+  color: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 320px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-box h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.modal-box input {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #444;
+  background: #2a2a3c;
+  color: #ffffff;
+  font-size: 14px;
+  outline: none;
+}
+
+.modal-box input:focus {
+  border-color: #4f8cff;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.cancel-btn,
+.ok-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.cancel-btn {
+  background: #3a3a4d;
+  color: #dddddd;
+}
+
+.ok-btn {
+  background: #4f8cff;
+  color: #ffffff;
 }
